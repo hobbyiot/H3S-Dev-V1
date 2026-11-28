@@ -86,8 +86,13 @@ jobs:
           pip install -U platformio
           sh "$FW/link_variant.sh"
           pio run -d "$FW/upstream" -e "$PIO_ENV"
+          BUILD="$FW/upstream/.pio/build/$PIO_ENV"
           mkdir -p dist
-          cp "$FW/upstream/.pio/build/$PIO_ENV/"firmware*.bin dist/
+          cp "$BUILD/"firmware*.bin dist/
+          cp "$BUILD/bootloader.bin" dist/
+          cp "$BUILD/partitions.bin" dist/
+          BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin -print -quit)
+          cp "$BOOT_APP0" dist/boot_app0.bin
           ls -l dist
 
       - uses: actions/upload-artifact@v4

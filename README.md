@@ -40,15 +40,15 @@ H3S-Dev board     |  Unpacking
 
 H3S-Dev runs the official [Meshtastic](https://meshtastic.org) firmware. Ready-to-flash binaries are on the [Releases](https://github.com/hobbyiot/H3S-Dev-V1/releases) page, and they follow the official Meshtastic releases: every new stable Meshtastic version is built and tested for H3S-Dev and published here.
 
-| File | Use it for | Flash address |
-|---|---|---|
-| `firmware-h3s-dev-<version>.factory.bin` | Recommended for all flashing | `0x0` |
-
 Flash with esptool v5 (the board uses native USB; hold BOOT while plugging in if the port does not appear):
 
 ```sh
+# Full factory flash (erases everything, including settings)
 esptool --chip esp32s3 -p /dev/ttyACM0 -b 460800 erase-flash
 esptool --chip esp32s3 -p /dev/ttyACM0 -b 460800 write-flash 0x0 firmware-h3s-dev-<version>.factory.bin
+
+# App-only update (preserves settings)
+esptool --chip esp32s3 -p /dev/ttyACM0 -b 460800 write-flash 0x10000 firmware-h3s-dev-<version>.bin
 ```
 
 GNSS support is planned for a future release. Build instructions and details: [Meshtastic/README.md](Meshtastic/README.md).
