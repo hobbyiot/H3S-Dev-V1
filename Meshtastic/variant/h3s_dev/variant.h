@@ -11,6 +11,8 @@
 #undef GPS_TX_PIN
 
 #define HAS_SCREEN 0
+#define HAS_TELEMETRY 1
+#define HAS_SENSOR 1
 
 #define USE_SX1262
 
